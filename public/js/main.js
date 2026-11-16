@@ -384,10 +384,21 @@
     $('#storyNext') && $('#storyNext').addEventListener('click', () => scrollBy(1));
   }
 
-  /* ---------- Header shadow on scroll ---------- */
+  /* ---------- Header: shadow on scroll, hides on scroll down, returns on scroll up ---------- */
   const header = $('#siteHeader');
-  const onScroll = () => header && header.classList.toggle('scrolled', window.scrollY > 8);
+  let lastY = window.scrollY;
+  const onScroll = () => {
+    if (!header) return;
+    const y = window.scrollY;
+    header.classList.toggle('scrolled', y > 8);
+    const menuOpen = $('#mobileNav')?.classList.contains('open') || megaWrap?.classList.contains('open');
+    if (menuOpen || y < 120) { header.classList.remove('is-hidden'); lastY = y; return; }
+    if (Math.abs(y - lastY) < 6) return; // ignore jitter so it doesn't flicker
+    header.classList.toggle('is-hidden', y > lastY);
+    lastY = y;
+  };
   window.addEventListener('scroll', onScroll, { passive: true });
+  if (header) header.addEventListener('focusin', () => header.classList.remove('is-hidden')); // keyboard users tabbing into it
   onScroll();
 
   /* ---------- Mobile nav ---------- */

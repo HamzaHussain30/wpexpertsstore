@@ -59,7 +59,7 @@ SLUGS = {
 SKIP_TAGS = {'script', 'style', 'noscript', 'svg', 'template', 'head'}
 BLOCKS = {'h1', 'h2', 'h3', 'p', 'li'}
 # headings that are page furniture, not product copy
-IGNORE = re.compile(r'^pricing plan|trusted by|screenshot|second thoughts|money-back|^faq|changelog|loved by|still have|choose the plan|simple, transparent|compar|^reviews?$', re.I)
+IGNORE = re.compile(r'^who |^pricing plan|trusted by|screenshot|second thoughts|money-back|^faq|changelog|loved by|still have|choose the plan|simple, transparent|compar|^reviews?$', re.I)
 
 
 class Blocks(HTMLParser):
@@ -120,6 +120,68 @@ def clean(s, n=None):
     return s
 
 
+def _words(t):
+    return {w for w in re.findall(r'[a-z0-9]+', html.unescape(t).lower()) if len(w) > 2}
+
+
+def _imgs(chunk, svg=False):
+    """[(url, alt)] for real content images (no lazy-load placeholders, svgs, client logos or badges), in page order."""
+    out = []
+    for t in re.findall(r'<img[^>]+>', chunk):
+        u = re.search(r'(?:data-lazy-src|data-src|src)="(https?://[^"]+)"', t)
+        alt = re.search(r'alt="([^"]*)"', t)
+        alt = alt.group(1) if alt else ''
+        if not u or (not svg and re.search(r'\.svg($|\?)', u.group(1))) or re.search(r'guarantee|Group-\d+|logo|facebook|question|partner|secure|badge|clutch', u.group(1) + alt, re.I) or u.group(1) in [o[0] for o in out]:
+            continue
+        out.append((u.group(1), alt))
+    return out
+
+
+def images(raw, highlights):
+    """hero url, {highlight index: url} matched by title/alt/filename words, and the Plugin Screenshots gallery."""
+    h1 = raw.find('<h1')
+    shots_at = raw.find('Plugin Screenshots')
+    faq_at = raw.find('faqs_box', shots_at if shots_at > 0 else 0)
+    shots = [u for u, _ in _imgs(raw[shots_at: faq_at if faq_at > shots_at else shots_at + 20000])] if shots_at > 0 else []
+    body = raw[h1: shots_at if shots_at > h1 else len(raw)]
+    found = _imgs(body, svg=True)
+    first_h = body.find(html.escape(highlights[0]['t'], quote=False)[:25]) if highlights else -1
+    above = _imgs(body[:first_h]) if first_h > 0 else []
+    hero = above[0][0] if above else ''
+    pool, sections = [f for f in (_imgs(body[first_h:], svg=True) if first_h > 0 else found) if f[0] != hero], {}
+    cand = sorted(((len(_words(h['t']) & _words(a + ' ' + u.rsplit('/', 1)[-1])) / max(1, len(_words(h['t']))), i, u)
+                   for i, h in enumerate(highlights) for u, a in pool), reverse=True)
+    used = set()
+    for score, i, u in cand:
+        if score >= 0.5 and i not in sections and u not in used:
+            sections[i] = u; used.add(u)
+    # filenames that don't echo the title: if the leftovers line up one-to-one with the unmatched highlights, pair them in page order
+    left = [u for u, _ in pool if u not in used]
+    gaps = [i for i in range(len(highlights)) if i not in sections]
+    if len(left) != len(gaps):
+        left = [u for u in left if not re.search(r'\.svg($|\?)', u)]  # icon art from the feature grid
+    if gaps and len(left) == len(gaps):
+        sections.update(zip(gaps, left))
+    return hero, sections, shots
+
+
+def _norm(t):
+    return re.sub(r'[^a-z0-9]+', ' ', html.unescape(t).lower()).strip()
+
+
+def feature_icons(raw, titles):
+    """{feature title: svg url | 'inline:<viewBox>|<paths>'} read from the store's feature cards.
+    Most pages use <div class="feature_icon"><img alt=TITLE data-lazy-src=...svg>; the wholesale page inlines labelled svgs."""
+    found = {}
+    for alt, url in re.findall(r'class="feature_icon">\s*<img[^>]*?alt="([^"]*)"[^>]*?data-lazy-src="([^"]+)"', raw, flags=re.S):
+        found.setdefault(_norm(alt), url)
+    for vb, label, inner in re.findall(r'<svg[^>]*viewBox= ?"([^"]+)"[^>]*aria-label="([^"]*)"[^>]*>(.*?)</svg>', raw, flags=re.S):
+        paths = ''.join(re.findall(r'<path d="[^"]+"\s*/?>(?:</path>)?', inner))  # paths only, nothing executable
+        if paths:
+            found.setdefault(_norm(label), 'inline:' + vb + '|' + paths)
+    return {t: found[_norm(t)] for t in titles if _norm(t) in found}
+
+
 def parse(raw):
     # FAQ accordion first, then drop it so its h3s are not mistaken for highlights
     faqs = []
@@ -169,14 +231,18 @@ def parse(raw):
     page_title = re.search(r'<title>(.*?)</title>', raw, flags=re.S)
     demo = re.search(r'href="(https://wpedemo\.com/[^"]+)"', raw)
     docs = re.search(r'href="(https://store\.wpexperts\.io/docs/[^"]+)"', raw) or re.search(r'href="(https://wpexperts\.io/docs/[^"]+)"', raw)
+    hero, sections, shots = images(raw, highlights)
+    icons = feature_icons(raw, [f['t'] for f in features])
     return {
         'title': clean(page_title.group(1)) if page_title else title,
         'h1': title,
         'lead': lead or (clean(meta.group(1)) if meta else ''),
         'meta': clean(meta.group(1)) if meta else '',
         'heroPoints': hero_points[:6],
-        'highlights': highlights[:8],
+        'highlights': highlights,
+        'images': {'hero': hero, 'sections': sections, 'shots': shots},
         'features': features,
+        'icons': icons,
         'faqs': faqs,
         'demo': demo.group(1) if demo else '',
         'docs': docs.group(1) if docs else '',

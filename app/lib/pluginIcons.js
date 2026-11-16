@@ -37,6 +37,10 @@ export const ICONS = { ...IC, ...EXTRA };
 
 // first match wins, so the specific rules come first
 const RULES = [
+  [/quote/i, 'invoice'],
+  [/\brules?\b|condition|trigger|toggle|setting|config/i, 'sliders'],
+  [/subtotal|minimum|maximum|limit|sequence|prefix|suffix/i, 'hash'],
+  [/cookie|consent|agreement|disclaimer|terms/i, 'lock'],
   [/e-?mail|newsletter|e-?card|thank-you|receipt/i, 'mail'],
   [/pdf|invoice|packing|credit note|\bexport|\bimport|csv/i, 'invoice'],
   [/\bapi\b|developer|hook|webhook|shortcode|gutenberg|block|code/i, 'code'],
@@ -45,19 +49,19 @@ const RULES = [
   [/role|permission|group|buyer|agent|member|customer|user|account|registration|profile|approval|company|wholesaler/i, 'users'],
   [/credit|payment|gateway|pay\b|pay-|paypal|stripe|bank|refund|cash|wallet|bnpl|checkout/i, 'card'],
   [/commission|payout|donation|donor|fee|price|pricing|amount|cost|\bcurrency|exchange|rate/i, 'dollar'],
-  [/discount|coupon|promo|offer|deal|tax|vat|sale/i, 'discount'],
+  [/discount|coupon|promo|offer|deal|tax|vat|\bsale\b/i, 'discount'],
   [/ship|deliver|slot|pickup|route|logistic/i, 'truck'],
   [/schedul|timer|time|date|calendar|expir|duration|recurr|subscription|period/i, 'calendar'],
   [/search|autocomplete|find|lookup/i, 'search'],
   [/filter|sort|categor|taxonom/i, 'filter'],
   [/mobile|responsive|device|tablet|app\b/i, 'phone'],
-  [/design|style|custom|templat|label|color|colour|theme|layout|widget|display|preview|appearance|badge|banner|icon|font/i, 'palette'],
+  [/design|style|templat|label|color|colour|theme|layout|widget|display|preview|appearance|badge|banner|icon|font/i, 'palette'],
   [/cart|quantity|basket|add-to-cart|add to cart|bundle|variation|swatch|product|catalog|inventory|stock/i, 'box'],
   [/notif|alert|remind|popup|pop-up|message|announce|chat|fomo/i, 'bell'],
   [/gift|reward|point|loyal|rank|gamif|spin|wheel|game|referr|trophy|win/i, 'trophy'],
   [/map|location|address|geo|store finder|region|country|zone|distance/i, 'pin'],
   [/translat|language|multi-?currenc|global|worldwide|localiz|wpml/i, 'globe'],
-  [/secur|restrict|visib|hide|hidden|private|captcha|verif|age\b|protect|login|lock|password|gdpr|privacy|permission/i, 'shield'],
+  [/secur|restrict|visib|hide|hidden|private|captcha|verif|\bage\b|protect|login|lock|password|gdpr|privacy|permission/i, 'shield'],
   [/sync|connector|integrat|netsuite|keap|crm|zapier|compatib|import from/i, 'refresh'],
   [/bulk|table|spreadsheet|list|grid|column|row/i, 'table'],
   [/goal|campaign|cause|fund|target|progress/i, 'target'],
@@ -68,9 +72,16 @@ const RULES = [
   [/key|license|licence|activation/i, 'key'],
   [/layer|multi|multiple|unlimited|many/i, 'layers'],
   [/auto|instant|quick|fast|one-click|one click|speed/i, 'zap'],
+  [/increase|decrease|percent|conversion|growth|sales|revenue/i, 'chart'],
+  [/orders?/i, 'box'],
 ];
 
+// the keyword that appears earliest in the title wins ("Shipping Per Role" is shipping, not roles); ties go to the earlier rule
 export function iconFor(text, fallback = 'checkcircle') {
-  const hit = RULES.find(([re]) => re.test(text));
-  return hit ? hit[1] : fallback;
+  let best = null;
+  for (const [re, name] of RULES) {
+    const at = text.search(re);
+    if (at >= 0 && (!best || at < best[0])) best = [at, name];
+  }
+  return best ? best[1] : fallback;
 }

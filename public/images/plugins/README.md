@@ -1,8 +1,8 @@
 # Plugin page images
 
 One folder per plugin (named after its page URL: `/products/<folder>`). Drop images in with these exact names.
-Any of `.jpg` `.jpeg` `.png` `.webp` `.avif` works. A missing file is simply skipped on the live site; while running
-`npm run dev` an empty slot shows a dashed box that tells you which file to add.
+Any of `.jpg` `.jpeg` `.png` `.webp` `.avif` works. A missing file is simply skipped (no empty boxes): `section-N` adds an image under highlight N,
+`shot-N` adds a "See it in action" gallery section once at least one exists.
 
 | File                  | Where it shows                                  | Suggested size |
 |-----------------------|--------------------------------------------------|----------------|

@@ -1,0 +1,12 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M29.375 1.5625V19.6875" stroke="#4B4B4B" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.0625 32.1875V4.26836C8.60273 4.53445 8.06938 4.6875 7.5 4.6875C5.77414 4.6875 4.375 3.28836 4.375 1.5625V32.1875C4.375 35.6249 7.18758 38.4375 10.625 38.4375H15.3125C11.8751 38.4375 9.0625 35.6249 9.0625 32.1875Z" fill="#FFD899"/>
+<path d="M29.375 35.3125C29.375 37.0312 30.7812 38.4375 32.5 38.4375H10.625C7.18758 38.4375 4.375 35.6249 4.375 32.1875V1.5625C4.375 3.28836 5.77414 4.6875 7.5 4.6875C9.22586 4.6875 10.625 3.28836 10.625 1.5625C10.625 3.28836 12.0241 4.6875 13.75 4.6875C15.4759 4.6875 16.875 3.28836 16.875 1.5625" stroke="#4B4B4B" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M35.625 25.9375V35.3125C35.625 37.0312 34.2188 38.4375 32.5 38.4375C30.7812 38.4375 29.375 37.0312 29.375 35.3125" stroke="#4B4B4B" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M35.625 25.9375C35.625 27.6634 34.2259 29.0625 32.5 29.0625C30.7741 29.0625 29.375 27.6634 29.375 25.9375V35.3125" stroke="#4B4B4B" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.875 12.1875V15.3125" stroke="#FDB642" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.582 16.875C19.0416 15.9409 18.0317 15.3125 16.875 15.3125C15.1491 15.3125 13.75 16.7116 13.75 18.4375C13.75 20.1634 15.1491 21.5625 16.875 21.5625C18.6009 21.5625 20 22.9616 20 24.6875C20 26.4134 18.6009 27.8125 16.875 27.8125C15.7183 27.8125 14.7084 27.1841 14.168 26.25" stroke="#FDB642" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.875 27.8125V30.9375" stroke="#FDB642" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M23.125 1.5625C23.125 3.28836 21.7259 4.6875 20 4.6875C18.2741 4.6875 16.875 3.28836 16.875 1.5625" stroke="#4B4B4B" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M29.375 1.5625C29.375 3.28836 27.9759 4.6875 26.25 4.6875C24.5241 4.6875 23.125 3.28836 23.125 1.5625" stroke="#4B4B4B" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

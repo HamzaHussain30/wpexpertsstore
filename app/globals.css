@@ -147,6 +147,13 @@ button, input, textarea, select { font-family: inherit; }
 
 .site-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid transparent; transition: border-color .2s ease, box-shadow .2s ease; }
 .site-header.scrolled { border-color: var(--border); box-shadow: var(--shadow-xs); }
+/* slides away while reading down, comes back on any scroll up (see main.js) */
+.site-header { transition: border-color .2s ease, box-shadow .2s ease, transform .3s ease; }
+.site-header.is-hidden { transform: translateY(-100%); box-shadow: none; }
+/* sticky bars that sit under the header follow it up to the top edge */
+.pd-nav, .ptool { transition: top .3s ease; }
+body:has(.site-header.is-hidden) :is(.pd-nav, .ptool) { top: 0; }
+@media (prefers-reduced-motion: reduce) { .site-header, .pd-nav, .ptool { transition: none; } }
 .site-header__inner { display: flex; align-items: center; gap: 16px; height: 72px; }
 .brand { flex: 1 1 0; display: flex; align-items: center; }
 .brand__logo { height: 28px; width: auto; display: block; }

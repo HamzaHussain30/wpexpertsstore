@@ -1,0 +1,16 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_2228_11284)">
+<path d="M33.75 22.8113C33.7505 30.4759 27.839 37.097 20.4334 38.2573C21.2088 38.3759 22.003 38.4374 22.8113 38.4375C31.2582 38.4381 38.4381 31.2582 38.4375 22.8113C38.4369 14.1869 31.4371 7.1875 22.8125 7.1875V7.90422C29.1491 9.89672 33.7495 15.8198 33.75 22.8113Z" fill="#FFD899"/>
+<path d="M7.1875 22.8125L19.6875 22.8125C21.4134 22.8125 22.8125 21.4134 22.8125 19.6875L22.8125 7.1875C31.4371 7.1875 38.4369 14.1868 38.4375 22.8113C38.4381 31.2582 31.2582 38.4381 22.8113 38.4375C14.1868 38.4369 7.1875 31.4371 7.1875 22.8125Z" stroke="#4B4B4B" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.18742 22.8125C7.18742 21.4593 7.35969 20.1461 7.68359 18.8937" stroke="#4B4B4B" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.7555 7.71997C20.0494 7.37263 21.4095 7.18739 22.8125 7.18739" stroke="#4B4B4B" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="10.9375" cy="10.9375" r="1.5625" transform="rotate(-180 10.9375 10.9375)" fill="#FDB642"/>
+<circle cx="1.5625" cy="1.5625" r="1.5625" transform="rotate(-180 1.5625 1.5625)" fill="#FDB642"/>
+<path d="M10.9375 1.5625L1.5625 10.9375" stroke="#FDB642" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_2228_11284">
+<rect width="40" height="40" fill="white" transform="matrix(-1 0 0 -1 40 40)"/>
+</clipPath>
+</defs>
+</svg>
